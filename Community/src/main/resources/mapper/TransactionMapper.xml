@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.mapper.TransactionMapper">
+
+    <resultMap id="BaseResultMap" type="com.community.entity.Transaction">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="type" property="type"/>
+        <result column="amount" property="amount"/>
+        <result column="balance_before" property="balanceBefore"/>
+        <result column="balance_after" property="balanceAfter"/>
+        <result column="related_id" property="relatedId"/>
+        <result column="description" property="description"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <insert id="insert">
+        INSERT INTO transaction (user_id, type, amount, balance_before, balance_after, related_id, description)
+        VALUES (#{userId}, #{type}, #{amount}, #{balanceBefore}, #{balanceAfter}, #{relatedId}, #{description})
+    </insert>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT * FROM transaction WHERE user_id = #{userId} ORDER BY create_time DESC
+    </select>
+
+</mapper>

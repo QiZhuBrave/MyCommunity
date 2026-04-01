@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.mapper.OrderMapper">
+
+    <resultMap id="BaseResultMap" type="com.community.entity.Order">
+        <id column="id" property="id"/>
+        <result column="order_no" property="orderNo"/>
+        <result column="user_id" property="userId"/>
+        <result column="provider_id" property="providerId"/>
+        <result column="title" property="title"/>
+        <result column="description" property="description"/>
+        <result column="pickup_address" property="pickupAddress"/>
+        <result column="delivery_address" property="deliveryAddress"/>
+        <result column="contact_phone" property="contactPhone"/>
+        <result column="amount" property="amount"/>
+        <result column="status" property="status"/>
+        <result column="proof_images" property="proofImages"/>
+        <result column="accept_time" property="acceptTime"/>
+        <result column="complete_time" property="completeTime"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `order` (order_no, user_id, title, description, pickup_address,
+                           delivery_address, contact_phone, amount, status)
+        VALUES (#{orderNo}, #{userId}, #{title}, #{description}, #{pickupAddress},
+                #{deliveryAddress}, #{contactPhone}, #{amount}, #{status})
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM `order` WHERE id = #{id}
+    </select>
+
+    <select id="selectByOrderNo" resultMap="BaseResultMap">
+        SELECT * FROM `order` WHERE order_no = #{orderNo}
+    </select>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT * FROM `order` WHERE user_id = #{userId} ORDER BY create_time DESC
+    </select>
+
+    <select id="selectByProviderId" resultMap="BaseResultMap">
+        SELECT * FROM `order` WHERE provider_id = #{providerId} ORDER BY create_time DESC
+    </select>
+
+    <select id="selectAvailableOrders" resultMap="BaseResultMap">
+        SELECT * FROM `order` WHERE status = 0 ORDER BY create_time DESC
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM `order` ORDER BY create_time DESC
+    </select>
+
+    <update id="updateStatus">
+        UPDATE `order` SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <update id="acceptOrder">
+        UPDATE `order`
+        SET provider_id = #{providerId}, status = 1, accept_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <update id="uploadProof">
+        UPDATE `order`
+        SET proof_images = #{proofImages}, status = 3
+        WHERE id = #{id}
+    </update>
+
+    <update id="completeOrder">
+        UPDATE `order`
+        SET status = 4, complete_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `order` WHERE id = #{id}
+    </delete>
+
+</mapper>

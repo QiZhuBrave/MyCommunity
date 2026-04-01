@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "管理员登录测试",
+    "description": "测试管理员登录接口"
+  },
+  "item": [
+    {
+      "name": "管理员登录",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/admin/sessions",
+          "host": ["http://localhost:8080"],
+          "path": ["admin", "sessions"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "查询用户列表",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/admin/users",
+          "host": ["http://localhost:8080"],
+          "path": ["admin", "users"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "查询订单列表",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/admin/orders",
+          "host": ["http://localhost:8080"],
+          "path": ["admin", "orders"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "查询认证列表",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/admin/certifications",
+          "host": ["http://localhost:8080"],
+          "path": ["admin", "certifications"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "admin_token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

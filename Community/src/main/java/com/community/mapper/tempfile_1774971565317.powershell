@@ -1,0 +1,1 @@
+scp "D:\Idea Project\MyCommunity\Community\target\community-1.0.0.jar" ubuntu@101.43.70.106:/home/ubuntu/

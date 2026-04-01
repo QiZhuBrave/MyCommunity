@@ -1,0 +1,43 @@
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/community_service?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+      test-while-idle: true
+      validation-query: SELECT 1
+
+# JWT 配置
+jwt:
+  secret: community-service-secret-key-2024-very-long-secret
+  expiration: 604800000  # 7天（毫秒）
+
+# 阿里云短信 API 配置
+aliyun:
+  sms:
+    url: https://gyytz.market.alicloudapi.com/sms/smsSend
+    appcode: 25f65fb0ccde4234827692a647e9cfbc
+    appkey: 204993873
+    appsecret: mVn2qZkWvGd7iIgJ1BcawKDZI93yTSgc
+
+# 身份证 OCR API 配置
+ocr:
+  idcard:
+    url: https://zidv2.market.alicloudapi.com/idcheck/Post
+    appkey: 204993873
+    appsecret: mVn2qZkWvGd7iIgJ1BcawKDZI93yTSgc
+    appcode: 25f65fb0ccde4234827692a647e9cfbc
+
+# AES加密密钥（用于身份证号加密）
+aes:
+  secret-key: 1234567890123456  # 16位密钥
+
+# 服务器配置
+server:
+  port: 8080
